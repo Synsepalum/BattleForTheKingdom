@@ -7,10 +7,10 @@ using namespace std;
 class Item 
 {
 private:
-    std::string name;
+    string name;
 
 public:
-    Item(const std::string& name);
+    Item(const string& name);
 
     virtual ~Item();
 
