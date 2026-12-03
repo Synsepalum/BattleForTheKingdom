@@ -5,17 +5,17 @@
 #include <string>
 using namespace std;
 
-class InventoryException : public std::runtime_error 
+class InventoryException : public runtime_error 
 {
 public:
-    InventoryException(const std::string& message)
+    InventoryException(const string& message)
         : runtime_error(message) {}
 };
 
-class InvalidActionException : public std::runtime_error 
+class InvalidActionException : public runtime_error 
 {
 public:
-    InvalidActionException(const std::string& message)
+    InvalidActionException(const string& message)
         : runtime_error(message) {}
 };
 
