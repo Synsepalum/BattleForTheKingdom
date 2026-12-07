@@ -22,7 +22,9 @@ private:
 
     static const int POWER_SHOT_DAMAGE = 35;
     static const int POWER_SHOT_RANGE = 3;
-    static const int POWER_SHOT_COOLDOWN = 3;   // see Archer.cpp for why this is 3, not 2
+    // 3, not 2: endTurn() also counts down at the end of the turn Power Shot is used,
+    // so 3 leaves two full turns without it (full timeline in Archer.cpp, above endTurn()).
+    static const int POWER_SHOT_COOLDOWN = 3;
 
 public:
     explicit Archer(int owner);

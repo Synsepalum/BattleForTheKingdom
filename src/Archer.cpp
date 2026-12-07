@@ -77,7 +77,12 @@ bool Archer::canUseSpecial() const
 //=================================
 void Archer::useSpecial(Character& target)
 {
-    if (!canUseSpecial())
+    // Two separate checks so the player sees the real reason
+    if (!isAlive())
+    {
+        throw runtime_error("This Archer is eliminated and can't use Power Shot.");
+    }
+    if (powerShotCooldown > 0)
     {
         throw runtime_error("Power Shot is on cooldown for " +
                             to_string(powerShotCooldown) + " more turn(s).");

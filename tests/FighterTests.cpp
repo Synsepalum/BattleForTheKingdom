@@ -142,6 +142,20 @@ int main()
         Archer a(2);
         a.takeDamage(100);
         check(a.restoreHealth(20) == 0 && !a.isAlive(), "Can't revive an eliminated character");
+
+        // Eliminated characters can't use specials, and get the right message
+        Warrior enemy(1);
+        string message;
+        try { a.useSpecial(enemy); }
+        catch (const runtime_error& e) { message = e.what(); }
+        check(message.find("eliminated") != string::npos, "Eliminated Archer gets 'eliminated' message");
+
+        Warrior deadWarrior(1);
+        deadWarrior.takeDamage(100);
+        message = "";
+        try { deadWarrior.useSpecial(deadWarrior); }
+        catch (const runtime_error& e) { message = e.what(); }
+        check(message.find("eliminated") != string::npos, "Eliminated Warrior gets 'eliminated' message");
     }
 
     // ---------- Printing with operator<< ----------

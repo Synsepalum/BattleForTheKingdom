@@ -86,9 +86,18 @@ bool Warrior::canUseSpecial() const
 //=================================
 void Warrior::useSpecial(Character& /* target */)
 {
-    if (!canUseSpecial())
+    // Separate checks so the player sees the real reason
+    if (!isAlive())
     {
-        throw runtime_error("Shield can't be used right now (already up or Defending).");
+        throw runtime_error("This Warrior is eliminated and can't use Shield.");
+    }
+    if (shieldActive)
+    {
+        throw runtime_error("Shield is already up.");
+    }
+    if (isDefending())
+    {
+        throw runtime_error("Shield can't be combined with Defend.");
     }
     shieldActive = true;
 }
