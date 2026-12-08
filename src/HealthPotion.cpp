@@ -2,7 +2,6 @@
 #include "Exceptions.h"
 #include <algorithm>
 
-using namespace std;
 //====================================================
 HealthPotion::HealthPotion()
     : Item("Health Potion"), healAmount(30) {}
