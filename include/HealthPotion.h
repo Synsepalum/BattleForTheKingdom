@@ -2,7 +2,7 @@
 #define HEALTHPOTION_H
 
 #include "Item.h"
-
+using namespace std;
 class HealthPotion : public Item 
 {
 private:
