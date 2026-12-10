@@ -8,6 +8,22 @@
 #include "Character.h"
 using namespace std;
 
+// A simple stand-in fighter for these tests, so the Board tests
+// don't depend on Warrior, Archer, or Mage. It only needs a type
+// ("Warrior", "Archer" or "Mage") and an owner (1 or 2).
+class TestPiece : public Character
+{
+public:
+    TestPiece(const string& type, int owner)
+        : Character(type, type, owner, 100, 10, 2, 1) {}
+
+    string getSpecialName() const override { return "None"; }
+    SpecialTarget getSpecialTarget() const override { return SpecialTarget::Self; }
+    int getSpecialRange() const override { return 0; }
+    bool canUseSpecial() const override { return false; }
+    void useSpecial(Character&) override {}
+};
+
 int passed = 0, failed = 0;
 
 void check(bool ok, const string& name)
@@ -47,8 +63,8 @@ int main()
     // ---------- Placing and display ----------
     {
         Board b;
-        Character w("Warrior", 1), a("Archer", 1), m("Mage", 1);
-        Character w2("Warrior", 2), a2("Archer", 2), m2("Mage", 2);
+        TestPiece w("Warrior", 1), a("Archer", 1), m("Mage", 1);
+        TestPiece w2("Warrior", 2), a2("Archer", 2), m2("Mage", 2);
         Character* all[6] = { &w, &a, &m, &w2, &a2, &m2 };
         for (Character* c : all)
             b.placeCharacter(c, Board::startingPosition(c->getOwner(), c->getType()));
@@ -63,7 +79,7 @@ int main()
         check(text.find(" 2  . . . X . . . .") != string::npos, "Row 2 prints obstacle");
         check(text.find(" 7  . . . . . w a m") != string::npos, "Row 7 prints w a m");
 
-        Character extra("Mage", 1);
+        TestPiece extra("Mage", 1);
         check(throwsInvalid([&] { b.placeCharacter(&extra, Position(0, 0)); }), "Can't place on a character");
         check(throwsInvalid([&] { b.placeCharacter(&extra, Position(2, 3)); }), "Can't place on an obstacle");
         check(throwsInvalid([&] { b.placeCharacter(&extra, Position(8, 0)); }), "Can't place off the board");
@@ -72,7 +88,7 @@ int main()
     // ---------- Movement ----------
     {
         Board b;
-        Character w("Warrior", 1);   // move range 2 in the real game
+        TestPiece w("Warrior", 1);   // move range 2 in the real game
         b.placeCharacter(&w, Position(0, 0));
 
         check(b.canMove(Position(0, 0), Position(0, 0), 2), "Staying put is allowed");
@@ -85,7 +101,7 @@ int main()
         check(!b.canMove(Position(2, 2), Position(2, 4), 2), "Can't go through an obstacle");
         check(b.canMove(Position(2, 2), Position(2, 4), 4), "Can go around an obstacle with enough range");
 
-        Character blocker("Archer", 2);
+        TestPiece blocker("Archer", 2);
         b.placeCharacter(&blocker, Position(0, 1));
         check(!b.canMove(Position(0, 0), Position(0, 1), 2), "Can't end on another character");
         check(!b.canMove(Position(0, 0), Position(0, 2), 2), "Can't pass through a character (would need 4 steps)");
@@ -109,7 +125,7 @@ int main()
         check(!b.canAttack(Position(2, 1), Position(2, 4), 3), "Obstacle blocks a ranged attack");
         check(!b.canAttack(Position(1, 1), Position(4, 4), 6), "Ranged attacks can't go diagonal");
 
-        Character between("Mage", 1);
+        TestPiece between("Mage", 1);
         b.placeCharacter(&between, Position(5, 2));
         check(!b.canAttack(Position(5, 0), Position(5, 3), 3), "A character blocks a ranged attack");
         check(b.canAttack(Position(5, 0), Position(5, 1), 3), "Clear line before the blocker");
@@ -118,7 +134,7 @@ int main()
     // ---------- Elimination ----------
     {
         Board b;
-        Character m("Mage", 2);
+        TestPiece m("Mage", 2);
         b.placeCharacter(&m, Position(7, 7));
         b.removeCharacter(Position(7, 7));
         check(!b.isOccupied(Position(7, 7)) && b.isEmpty(Position(7, 7)), "Removed character frees the square");
