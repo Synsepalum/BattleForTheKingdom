@@ -5,18 +5,22 @@
 #include <string>
 using namespace std;
 
-class InventoryException : public runtime_error 
+class GameException : public runtime_error 
 {
 public:
-    InventoryException(const string& message)
-        : runtime_error(message) {}
+    GameException(const string& message);
 };
 
-class InvalidActionException : public runtime_error 
+class InventoryException : public GameException 
 {
 public:
-    InvalidActionException(const string& message)
-        : runtime_error(message) {}
+    InventoryException(const string& message);
+};
+
+class InvalidActionException : public GameException 
+{
+public:
+    InvalidActionException(const string& message);
 };
 
 #endif
