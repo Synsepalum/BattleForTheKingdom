@@ -66,5 +66,14 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
-BattleForTheKingdom
-*Tests
+
+
+# Compiled programs (the / means only in the top folder)
+/BattleForTheKingdom
+/FighterTests
+/BoardTests
+/PlayerTests
+/GameTests
+
+# Mac folder settings file
+.DS_Store
