@@ -50,6 +50,20 @@ void Character::setPosition(const Position& newPosition)
 }
 
 //=================================
+// getInventory
+// Returns a reference so the Game works on the real inventory, not a copy.
+//=================================
+Inventory& Character::getInventory()
+{
+    return inventory;
+}
+
+const Inventory& Character::getInventory() const
+{
+    return inventory;
+}
+
+//=================================
 bool Character::isAlive() const
 {
     return health > 0;

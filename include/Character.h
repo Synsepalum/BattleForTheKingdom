@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include "Position.h"
+#include "Inventory.h"
 using namespace std;
 
 // Tells the Game who a special ability is aimed at,
@@ -37,7 +38,7 @@ private:
     Position position;  // where it is on the board (composition: a Character HAS a Position)
     bool defending;     // true after the Defend action, until hit or next turn starts
 
-    // TODO: Inventory inventory;  -> add once the game group finishes Inventory.h
+    Inventory inventory; // items this character carries, max 3 (composition: a Character HAS an Inventory)
 
 protected:
     // Protected = derived classes can call or override this, but outside code can't.
@@ -70,6 +71,11 @@ public:
 
     // Board calls this whenever it places or moves the character
     void setPosition(const Position& newPosition);
+
+    // The character's own inventory. The non-const version lets the Game
+    // add, use, or transfer items. The const version is for just looking.
+    Inventory& getInventory();
+    const Inventory& getInventory() const;
 
     // ---------- Health checks ----------
     bool isAlive() const;        // health > 0
