@@ -1,6 +1,7 @@
 #include "Player.h"
 #include "Warrior.h"
 #include "Archer.h"
+#include "Mage.h"
 #include <stdexcept>
 using namespace std;
 
@@ -19,8 +20,7 @@ Player::Player(int id) : id(id)
 
     characters.push_back(make_unique<Warrior>(id));
     characters.push_back(make_unique<Archer>(id));
-    // TODO: add the Mage once Mage.h is merged:
-    // characters.push_back(make_unique<Mage>(id));
+    characters.push_back(make_unique<Mage>(id));
 }
 
 //=================================

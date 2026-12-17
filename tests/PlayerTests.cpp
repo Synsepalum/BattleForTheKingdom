@@ -27,6 +27,9 @@ int main()
               "Character 0 is the Warrior");
         check(p1.getCharacter(1) != nullptr && p1.getCharacter(1)->getType() == "Archer",
               "Character 1 is the Archer");
+        check(p1.getCharacter(2) != nullptr && p1.getCharacter(2)->getType() == "Mage",
+              "Character 2 is the Mage");
+        check(p1.getCharacterCount() == 3, "Each player has 3 characters");
         check(p1.getCharacter(0)->getOwner() == 1 && p2.getCharacter(0)->getOwner() == 2,
               "Characters belong to the right player");
 
